@@ -30,7 +30,8 @@ h1{font-size:clamp(36px,4.6vw,52px)}
 .fig a:hover .nm,.fig a:focus .nm{fill:var(--sun)}
 .fig a:focus-visible{outline:2px solid var(--sun);outline-offset:-2px}
 #train{transition:transform .5s ease}
-.stop:nth-of-type(even){background:var(--tint)}
+.stop:nth-of-type(odd){background:var(--tint)}
+.stop:nth-of-type(odd) .cases+.two .demo{background:var(--panel)}
 .sign{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0 14px;align-items:center;background:var(--fill);color:#fff;border-radius:6px;padding:8px 18px}
 .sign a{color:#fff;font-size:15px;min-height:44px;display:flex;align-items:center}
 .sign a:last-child{justify-content:flex-end;text-align:right}
@@ -88,25 +89,98 @@ button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#2
 .sub .go{margin:0}
 summary{cursor:pointer;min-height:44px;display:list-item;padding-block:8px;font-weight:700;color:var(--wine)}
 .doc{margin:0 0 14px;padding:12px 14px;background:var(--tint);border-radius:6px;font:inherit;font-size:15px;white-space:pre-wrap}
+.big{font-size:clamp(28px,3.4vw,38px);margin-bottom:24px}
+.proof{display:grid;gap:clamp(24px,4vw,56px)}
+.proof h3{font-size:25px;color:var(--wine)}
+.proof p{margin-top:10px}
+.proof a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:700}
+.proof .figure{font:400 clamp(34px,4.4vw,52px)/1.1 "Do Hyeon","Malgun Gothic",sans-serif;margin-top:16px}
+.wide{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center}
+.half{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:34px;padding-top:34px;border-top:1px solid var(--line)}
+.half>div{display:flex;flex-direction:column;align-items:flex-start}
+.half>div>a{margin-top:auto}
+.runs{background:var(--tint);border-radius:10px;padding:18px clamp(12px,2vw,24px)}
+.runs div{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;align-items:center;height:42px}
+.runs .track{display:block;position:relative;height:2px;background:var(--line)}
+.runs i{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--wine)}
+.runs i.late{background:none;border:3px solid var(--soft)}
+.runs .axis{position:relative;display:block;height:24px;font-size:14px}
+.runs .axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.runs .key{display:flex;flex-wrap:wrap;gap:4px 18px;height:auto;margin-top:10px;font-size:14px}
+.runs .key span{display:inline-flex;align-items:center;gap:8px}
+.runs .key i{position:static;margin:0}
+.dots149{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px;width:100%;margin:18px 0 8px}
+.dots149 i{aspect-ratio:1;border-radius:50%;background:var(--wine);opacity:.5}
+.dots149 .new{background:light-dark(#f2b900,#ffd43b);opacity:1;outline:2px solid var(--ink)}
+.size{position:relative;width:100%;height:150px;margin:18px 0 8px;font-size:15px}
+.size span{position:absolute;inset:0 46% 0 0;display:grid;place-content:center;text-align:center;background:#8c1d40;color:#fff;border-radius:8px}
+.size i{position:absolute;left:62%;bottom:8px;width:5px;height:5px;background:light-dark(#f2b900,#ffd43b);outline:2px solid var(--ink)}
+.size em{position:absolute;left:62%;bottom:22px;font-style:normal}
+.roles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.roles p{margin-top:4px}
+.cases{list-style:none;margin:0 0 34px;padding:0;border-top:2px solid var(--wine)}
+.cases li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2.4vw,32px);padding:18px 0;border-bottom:1px solid var(--line)}
+.cases h3{grid-column:1/-1;font-size:24px}
+.cases b{display:block;font-size:15px;color:var(--soft)}
+.cases .mine{background:var(--sun);color:#2b0e1a;border-radius:8px;padding:10px 14px;margin-block:-10px}
+.cases .mine b{color:#4b3200}
 table{width:100%;border-collapse:collapse;margin-top:20px}
 th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
 thead th{border-bottom:2px solid var(--wine)}
+.stack th:first-child{min-width:7.5em}
 footer{background:#8c1d40;color:#fff}
 footer a{color:#fff}
 footer :focus-visible,.sign :focus-visible{outline-color:var(--sun)}
 @media(max-width:700px){.sub{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr);gap:12px}.fig{height:440px}.sign{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sign h2{grid-column:1/-1;grid-row:1}.pair button{min-height:120px;font-size:20px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack tbody th{border:0;padding:2px 0}}
+@media(max-width:860px){.wide{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.half,.roles,.cases li{grid-template-columns:minmax(0,1fr)}.cases .mine{margin-block:0}.top{grid-template-columns:minmax(0,1fr);gap:12px}.fig{height:440px}.sign{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sign h2{grid-column:1/-1;grid-row:1}.pair button{min-height:120px;font-size:20px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack tbody th{border:0;padding:2px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#train{transition:none}}
 </style>
 
 <header class="band hero" id="top"><div class="in">
   <div class="top">
-    <div><h1>한 학기, 일곱 정거장</h1><p class="who">최성림의 바이브코딩 포트폴리오</p></div>
-    <p>밸런스 게임에서 시작해 매일 아침 8시에 카카오톡을 보내는 AI비서까지, 한국교통대에서 이번 학기에 만든 결과물 일곱 개입니다. 정거장마다 6하원칙 정리를 읽고 데모를 바로 써 볼 수 있습니다. 과제로 낸 자료는 <a href="#submitted" style="color:#fff">제출 기록</a>에 있습니다.</p>
+    <div><h1>AI의 답에서 멈추지 않았습니다</h1><p class="who">최성림의 바이브코딩 포트폴리오</p></div>
+    <p>빠진 자료를 찾아내고, 안 된다는 답에는 다른 방법을 다시 물었습니다. 노선도에는 프로젝트마다 어떤 문제를 풀었는지 적었습니다. 아래에서 해결 과정을 읽고 결과물을 바로 써 볼 수 있습니다.</p>
   </div>
   <nav class="fig" id="route" aria-label="프로젝트 노선도"></nav>
 </div></header>
+
+<section class="band" id="proof"><div class="in">
+  <h2 class="big" style="margin-bottom:8px">결과를 바꾼 세 번의 질문</h2>
+  <p class="note" style="margin-bottom:24px">Claude와 나눈 대화에서 골랐고, 질문은 뜻을 바꾸지 않고 읽기 쉽게 다듬었습니다.</p>
+  <div class="proof wide">
+    <div>
+      <h3>“이 방법밖에 없는 거야?”</h3>
+      <p>AI비서를 GitHub 예약 기능에만 맡기면 아침 8시에 받을 수 없었습니다. 다른 방법이 있는지 다시 물었고, <b>7시 50분부터 미리 준비해 8시에는 보내기만 하는 방식</b>을 골랐습니다.</p>
+      <p class="figure">6일 중 6일</p>
+      <p>11월 26일부터 12월 1일까지 매일 8시 0분 16초 안에 실행을 마쳤습니다. 예비로 남겨 둔 GitHub 예약은 기록이 있는 5일 모두 4시간 33분에서 5시간 50분 늦게 시작됐습니다.</p>
+      <a href="#brief">AI비서의 해결 과정</a>
+    </div>
+    <div class="runs" id="runs" role="img" aria-label="내 방식은 6일 모두 오전 8시에 끝났고, GitHub 예약은 5일 모두 낮 12시 13분에서 1시 30분 사이에 시작됨"></div>
+  </div>
+  <div class="proof half">
+    <div>
+      <h3>“이 파일에서는 맛집 1번만 쓴 거야?”</h3>
+      <p class="figure">141 + 8 = 149</p>
+      <p>AI가 폴더별로 자료를 모으면서, 한 파일에 모든 분류를 적은 자료를 빠뜨렸습니다. 제가 되물어 <b>빠진 맛집 8건</b>을 찾았고, 원본과 표의 합계를 149건으로 맞췄습니다.</p>
+      <div class="dots149" id="dots149" role="img" aria-label="맛집 자료 149건 가운데 되물어서 찾은 8건을 노란색으로 표시"></div>
+      <a href="#guide">꿀팁 가이드의 해결 과정</a>
+    </div>
+    <div>
+      <h3>“용량이 커서 GitHub에 못 올린다던데?”</h3>
+      <p class="figure">2.8GB 대신 27KB</p>
+      <p>로컬 AI 모델은 너무 커서 GitHub에 올릴 수 없었습니다. 그래서 <b>AI가 미리 만든 결과만 공개하고</b>, 실시간 AI 기능은 같은 와이파이에서 제 컴퓨터로 쓰기로 했습니다.</p>
+      <div class="size" aria-hidden="true"><span>AI 모델 2개<br><b>약 2.8GB</b></span><i></i><em>공개한 결과 <b>27KB</b></em></div>
+      <p class="note" style="margin-top:0">그림의 크기는 실제 비율과 다릅니다.</p>
+      <a href="#cupid">Cupid Pick의 해결 과정</a>
+    </div>
+  </div>
+  <h3 class="sys">저와 AI가 나눠서 한 일</h3>
+  <div class="roles">
+    <div><b>제가 한 일</b><p>이상한 점을 찾아 되묻고, 무엇을 지킬지 정했습니다. 여러 방법 중 하나를 고르고, 직접 써 보며 고칠 점을 찾았습니다.</p></div>
+    <div><b>AI에게 맡긴 일</b><p>코드를 쓰고, 문제의 원인과 가능한 방법을 설명하고, 여러 경우를 반복해서 검사하게 했습니다.</p></div>
+  </div>
+</div></section>
 
 <main id="stops"></main>
 
@@ -121,11 +195,23 @@ footer :focus-visible,.sign :focus-visible{outline-color:var(--sun)}
   <h2 style="font-size:34px">결과를 이렇게 확인했습니다</h2>
   <p class="lead">AI가 만든 결과를 그대로 믿지 않고, 숫자와 규칙으로 맞는지 확인했습니다.</p>
   <table class="stack"><thead><tr><th>프로젝트</th><th>확인 방법</th><th>결과</th></tr></thead><tbody>
-    <tr><th>교통대 꿀팁 가이드</th><td>원본 파일 수와 정리한 엑셀의 건수를 비교</td><td>맛집 149건, 생활꿀팁 167건 모두 일치</td></tr>
-    <tr><th>강의실 예약, 도서관 대출</th><td>문제지의 check.py 실행, 배포된 solution.py와 보관한 과제 파일 비교</td><td>샘플 검사 각각 5개 중 5개 통과, 파일 내용 일치</td></tr>
+    <tr><th>교통대 꿀팁 가이드</th><td>원본에 적힌 맛집 수와 정리한 엑셀의 합계를 비교</td><td>되물어서 찾은 8건까지 더해 149건으로 일치</td></tr>
+    <tr><th>강의실 예약, 도서관 대출</th><td>문제지의 check.py 실행, 배포된 solution.py와 보관한 과제 파일 비교. 도서관 대출은 배포한 링크에서도 확인</td><td>샘플 검사 각각 5개 모두 통과, 파일 내용 일치. 도서관 대출은 확인표 10줄과 이상한 값 16가지도 통과</td></tr>
     <tr><th>Cupid Pick</th><td>코딩 전에 점수표를 쓰고, 화면에 항목별 점수와 이유를 표시</td><td>AI는 설명만 하고 점수와 순위는 바꾸지 않음</td></tr>
     <tr><th>캠퍼스 라이프</th><td>가게마다 지도 좌표가 있는지 확인</td><td>109곳 모두 핀 표시, 대략적인 위치는 따로 안내</td></tr>
-    <tr><th>AI비서</th><td>실제로 받은 카카오톡 화면 확인</td><td>2026년 11월 30일 오전 8시에 받은 화면 확인</td></tr>
+    <tr><th>AI비서</th><td>GitHub 실행 기록 6일분과 실제로 받은 카카오톡 화면 확인</td><td>6일 모두 8시 0분 12초에서 16초 사이에 실행 종료</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="band" id="left"><div class="in">
+  <h2 class="big">아직 풀지 못한 문제</h2>
+  <p class="lead">잘된 점뿐 아니라 남은 문제도 실행 기록과 데이터로 확인했습니다.</p>
+  <table class="stack"><thead><tr><th>프로젝트</th><th>남은 문제</th><th>필요한 개선</th></tr></thead><tbody>
+    <tr><th>AI비서: 뉴스</th><td>Gemini 응답이 늦어져 6일 중 3일은 뉴스를 정리하지 못했습니다. 나머지 항목은 보냈습니다.</td><td>요약에 실패하면 기사 제목만이라도 보내기</td></tr>
+    <tr><th>AI비서: 과제</th><td>6일 중 3일은 서버에서 새 과제 목록을 가져오지 못했습니다. 예비용으로 저장해 둔 목록도 11월 25일이 마지막입니다.</td><td>저장한 지 오래된 목록이면 메시지에 크게 알리기</td></tr>
+    <tr><th>꿀팁 가이드</th><td>맛집에서 빠졌던 파일에 생활꿀팁도 5건 있지만, 아직 꿀팁 데이터에 넣지 않았습니다.</td><td>이미 있는 꿀팁과 겹치는지 확인해 추가하기</td></tr>
+    <tr><th>Cupid Pick</th><td>실시간 AI 기능은 제 컴퓨터가 켜져 있어야 합니다. 나중에 더한 밸런스 게임, 가치관, AI 대화는 공개 사이트에 없습니다.</td><td>실시간 AI가 필요 없는 기능부터 공개하기</td></tr>
+    <tr><th>캠퍼스 라이프</th><td>교내 식당과 카페를 포함한 10곳은 좌표가 없어 맛집 지도에 없습니다.</td><td>실제 위치를 확인한 뒤 지도에 추가하기</td></tr>
   </tbody></table>
 </div></section>
 
@@ -139,32 +225,39 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const opts=(a,v)=>a.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("");
 const site="https://sunglim03.github.io/",repo="https://github.com/sunglim03/";
 const P=[
-{id:"balance",name:"밸런스 게임",date:"10월 7일",lead:"둘 중 하나를 고르는 질문 12개에 답하고, 내 선택을 한눈에 보는 게임입니다.",
+{id:"balance",name:"밸런스 게임",date:"10월 7일",solved:"되돌리기 추가",lead:"둘 중 하나를 고르는 질문 12개에 답하고, 내 선택을 한눈에 보는 게임입니다.",
  w:["최성림","2026년 10월 7일","웹 브라우저에서 실행. 처음 만든 버전은 GitHub Pages에, 완성한 버전은 이 포트폴리오에 공개","12문항 밸런스 게임. 이전 질문으로 돌아가기, 결과 모아 보기, 친구에게 공유하기 기능이 있습니다.","HTML, CSS, JavaScript를 파일 하나에 담았고, 질문 목록만 고치면 내용이 바뀌도록 만들었습니다.","친구와 같은 질문에 답하고 서로의 선택을 비교하며 즐기도록 만들었습니다."],
  links:[["완성한 게임 열기","balance-game/index.html"],["처음 공개한 버전",site+"sunglim/"],["처음 공개한 코드",repo+"sunglim"]],how:"원래 게임의 질문 12개를 그대로 담았습니다."},
-{id:"cupid",name:"Cupid Pick",date:"10월 14일",lead:"누가 잘 맞는지뿐 아니라, 왜 그 사람이 1위인지 점수로 설명하는 소개팅 매칭 앱입니다.",
+{id:"cupid",name:"Cupid Pick",date:"10월 14일",solved:"2.8GB 대신 27KB",lead:"누가 잘 맞는지뿐 아니라, 왜 그 사람이 1위인지 점수로 설명하는 소개팅 매칭 앱입니다.",
  w:["최성림","2026년 10월 14일 첫 버전, 10월 21일 로컬 AI 작업, 11월 4일 로컬 AI 결과와 양방향 매칭을 추가해 공개","웹은 GitHub Pages에 공개, AI 대화와 설명은 Ollama가 켜진 노트북에서 실행","가상 프로필 24명 중 잘 맞는 상대를 추천하고, 점수와 이유를 보여 주는 앱. 하트와 채팅 기능도 있습니다.","조건으로 거른 뒤 120점 만점으로 서로를 채점하고, 두 점수의 평균으로 순위를 정했습니다. 관심사 유사도는 bge-m3로 계산하고, 자기소개와 대화는 exaone3.5로 만들었습니다.","내 기준으로만 채점하면 혼자만 좋아하는 매칭이 나올 수 있어, 상대의 기준도 반영하고 추천 이유를 보여 주려고 만들었습니다."],
- links:[["공개 사이트",site+"cupid-pick/"],["코드",repo+"cupid-pick"]],how:"원래 앱의 점수 계산 코드를 그대로 실행합니다. 등장인물은 모두 가상입니다. 로컬 AI의 대화와 설명은 이 데모에 없습니다."},
-{id:"guide",name:"교통대 꿀팁 가이드",date:"10월 20일",lead:"학생들이 모은 맛집과 생활꿀팁을 휴대폰에서 찾아보는 비공식 안내 앱입니다.",
+ links:[["공개 사이트",site+"cupid-pick/"],["코드",repo+"cupid-pick"]],how:"원래 앱의 점수 계산 코드를 그대로 실행합니다. 등장인물은 모두 가상입니다. 로컬 AI의 대화와 설명은 이 데모에 없습니다. 공개 사이트는 밸런스 게임과 가치관 점수를 더하기 전의 100점 버전입니다."},
+{id:"guide",name:"교통대 꿀팁 가이드",date:"10월 20일",solved:"빠진 8건 발견",lead:"학생들이 모은 맛집과 생활꿀팁을 휴대폰에서 찾아보는 비공식 안내 앱입니다.",
  w:["정리와 앱 제작은 최성림, 원본 정보 수집은 수강생들","2026년 10월 6일 자료 수집, 10월 20일 맛집 지도 공개, 11월 3일 생활꿀팁 화면과 꿀팁 제보 추가","한국교통대 충주캠퍼스와 충주 지역의 정보를 담아 GitHub Pages로 공개","맛집 149건을 97곳으로, 생활꿀팁 167건을 160개로 정리한 앱. 학생이 새 정보를 제보할 수도 있습니다.","자료를 엑셀로 정리하고 Python으로 앱 데이터로 바꿨습니다. 지도는 Leaflet, 제보는 구글폼과 구글 시트로 만들었고 승인한 제보만 보여 줍니다.","차가 없는 학생도 걸어갈 수 있는 대학로 가게를 구분하고, 범위가 넓은 생활 정보를 주제와 한 줄 요약으로 쉽게 찾도록 만들었습니다."],
  links:[["공개 사이트",site+"knut-guide/"],["코드",repo+"knut-guide"]],how:"정리한 데이터 전체에서 검색합니다. 2026년 10월에 모은 정보이니 방문 전에 확인해 주세요. 지도와 제보는 공개 사이트에서 쓸 수 있습니다."},
-{id:"room",name:"강의실 예약",date:"10월 27일",lead:"겹치는 시간이나 규칙에 어긋나는 예약을 걸러 내는 강의실 예약 시스템입니다.",
+{id:"room",name:"강의실 예약",date:"10월 27일",solved:"규칙을 한곳에",lead:"겹치는 시간이나 규칙에 어긋나는 예약을 걸러 내는 강의실 예약 시스템입니다.",
  w:["최성림","2026년 10월 27일, 중간고사 실기","문제지의 조건에 맞춰 만들고 GitHub Pages로 공개","강의실 3곳의 예약, 취소, 시간표 보기. 월요일부터 금요일까지, 9시에서 21시 사이에 예약할 수 있습니다.","규칙은 Python 파일 solution.py에 만들고, 웹에서는 Pyodide로 이 파일을 그대로 실행했습니다. 이름이 비어 있으면 거절하는 규칙도 추가했습니다.","시험 과제의 예약 규칙을 정확히 구현하고, 웹 화면과 채점용 코드가 같은 결과를 내도록 만들었습니다."],
  links:[["공개 사이트",site+"room-booking/"],["코드",repo+"room-booking"]],how:"solution.py의 규칙을 JavaScript로 옮긴 체험판입니다. 공개 사이트에서는 원본 Python 코드가 실행됩니다. 미리 들어 있는 예약은 예시입니다."},
-{id:"library",name:"도서관 대출",date:"10월 28일",lead:"대출 권수와 반납 기한을 관리하고, 연체한 날만큼 대출을 막는 시스템입니다.",
+{id:"library",name:"도서관 대출",date:"10월 28일",solved:"날짜 모순 점검",lead:"대출 권수와 반납 기한을 관리하고, 연체한 날만큼 대출을 막는 시스템입니다.",
  w:["최성림","2026년 10월 28일, 중간고사 실기","문제지의 조건에 맞춰 만들고 GitHub Pages로 공개","책 5권의 대출, 반납, 개인별 대출 목록. 한 사람이 3권까지 14일 동안 빌릴 수 있습니다.","책마다 빌린 사람과 기한을, 사람마다 대출 정지 기간을 기록했습니다. 규칙은 solution.py에 만들고 웹에서 Pyodide로 실행했습니다.","시험 과제의 대출 조건과 연체 처리를 정확히 구현하고, 잘못된 입력도 거절하도록 만들었습니다."],
  links:[["공개 사이트",site+"library-loan/"],["코드",repo+"library-loan"]],how:"solution.py의 규칙을 JavaScript로 옮긴 체험판입니다. 처음에는 김철수(예시)가 B001을 1일째에 빌린 상태입니다. 18일째에 반납하면 3일 연체됩니다."},
-{id:"campus",name:"캠퍼스 라이프",date:"11월 10일",lead:"팀이 만든 캠퍼스 정보 사이트에서 저는 맛집 지도 화면을 맡았습니다.",
+{id:"campus",name:"캠퍼스 라이프",date:"11월 10일",solved:"실제 위치 확인",lead:"팀이 만든 캠퍼스 정보 사이트에서 저는 맛집 지도 화면을 맡았습니다.",
  w:["팀 프로젝트. 최성림은 맛집 지도 화면을 담당했고, 바탕 사이트와 맛집 목록은 팀원들이 만들었습니다.","맛집 지도는 2026년 11월 10일부터 17일까지 작업","한국교통대 충주캠퍼스와 충주 지역의 정보를 담아 팀의 GitHub Pages에 공개","맛집 109곳을 지도와 목록으로 찾고, 조건에 맞는 곳을 무작위로 뽑는 화면","팀원이 정리한 맛집 목록에 좌표를 연결하고 Leaflet으로 핀을 묶어 표시했습니다. 검색, 필터, 내 위치, ‘뭐 먹지’ 기능을 Claude Code로 만들었습니다.","팀원들의 사이트와 맛집 목록, 제가 만든 지도 방식을 합쳐 위치와 조건으로 맛집을 찾을 수 있게 하려고 만들었습니다."],
  links:[["팀 사이트의 맛집 지도","https://soong9ing.github.io/knut-campus-life/#food"],["팀 코드","https://github.com/soong9ing/knut-campus-life"]],how:"점은 지도 데이터의 좌표로 찍었고, 일부는 대략적인 위치입니다. 조건을 바꾸거나 점을 눌러 보세요. 배경 지도는 팀 사이트에서 볼 수 있습니다."},
-{id:"brief",name:"AI비서",date:"11월 11일",lead:"컴퓨터를 켜 두지 않아도 매일 아침 8시에 하루 정보를 카카오톡으로 보내 줍니다.",
+{id:"brief",name:"AI비서",date:"11월 11일",solved:"6일 모두 8시",lead:"컴퓨터를 켜 두지 않아도 매일 아침 8시에 하루 정보를 카카오톡으로 보내 줍니다.",
  w:["최성림. 본인이 쓰려고 만든 비서입니다.","2026년 11월 11일 첫 실행 기록, 11월 24일 자동 실행 추가, 11월 25일 정각 발송 추가","GitHub Actions에서 실행하고 카카오톡 ‘나와의 채팅’으로 받습니다.","충주 날씨와 옷차림, 오늘 일정, 이러닝 과제 마감일, 한국·일본·세계 뉴스를 각각 3개씩 정리한 브리핑","Python으로 정보를 모으고 Gemini가 뉴스를 골라 요약합니다. 7시 50분에 준비를 시작해 8시에 보냅니다. 한 항목에서 오류가 나도 나머지는 보냅니다.","날씨, 일정, 과제, 뉴스를 매일 아침 한 번에 확인하고, 컴퓨터가 꺼져 있어도 받아 보려고 만들었습니다."],
  links:[],how:"기온, 강수확률, 미세먼지를 바꾸면 안내 문구가 달라집니다. 일정, 과제, 뉴스는 예시이며 메시지를 실제로 보내지는 않습니다. 개인정보를 다루는 프로젝트라 코드는 공개하지 않았습니다."}];
+const CASES={"balance": [["잘못 골라도 되돌릴 수 없었습니다", "처음 공개한 버전에는 이전 질문으로 돌아가는 버튼과 공유 버튼이 없었습니다.", "바꾼 점", "질문 12개는 그대로 두고 두 버튼을 넣었습니다. 답을 고른 직후에는 버튼이 다시 눌리지 않게 했습니다.", "중간에 답을 바꿀 수 있고, 실수로 연달아 눌러도 다음 질문까지 선택되지 않습니다."]], "cupid": [["AI 모델이 너무 커서 올릴 수 없었습니다", "모델 두 개가 약 2.8GB인데, GitHub에는 100MB가 넘는 파일을 올릴 수 없습니다.", "내 판단", "왜 올릴 수 없는지 확인했습니다. 실시간 AI 기능은 같은 와이파이에서 제 컴퓨터로 쓰기로 했습니다.", "미리 만든 결과 27KB만 공개했습니다. 관심사 점수와 자기소개는 공개 사이트에서도 볼 수 있습니다."], ["키가 조금만 달라도 점수가 없었습니다", "처음에는 정한 키를 넘는지만 봐서, 1~2cm만 모자라도 점수를 받지 못했습니다.", "내 판단", "이상형 키에 가까운 사람에게도 점수를 주자고 제안했습니다.", "키 차이에 따라 10점, 7점, 4점, 2점으로 나눴습니다."], ["작은 AI 모델이 없는 정보를 지어냈습니다", "프로필에 없다고 답한 뒤, 다음 문장에서 정보를 지어내기도 했습니다.", "내 판단", "상대와 대화하는 느낌을 살리되, 모르는 정보는 지어내지 않는다는 기준을 세웠습니다.", "프로필에 없는 내용을 물으면 코드가 답을 한 번 더 걸러, 모른다는 말과 되묻는 질문만 남깁니다. 이 기능은 제 컴퓨터에서만 작동합니다."]], "guide": [["AI가 맛집 자료 8건을 빠뜨렸습니다", "AI는 폴더별로 자료를 모아 141건이라고 했습니다. 한 파일에 모든 분류를 적은 자료는 들어 있지 않았습니다.", "내 판단", "“이 파일에서는 맛집 1번만 쓴 거야?”라고 되묻고, 나머지도 같은 기준으로 넣게 했습니다.", "빠진 8건을 더해 149건으로 맞췄습니다. 같은 가게를 합치니 모두 97곳이 됐습니다."], ["생활꿀팁은 지도에 맞지 않았습니다", "생활꿀팁 160개 중 63개는 위치가 없었고, 같은 내용을 제목만 다르게 쓴 글도 많았습니다.", "내 판단", "위치가 분명하지 않은 꿀팁이 많으니 지도가 아닌 다른 방식이 좋겠다고 봤습니다. 화면을 써 본 뒤에는 겹치는 글이 많다는 점도 찾아, 묶어서 보여 주기로 했습니다.", "주제별과 건물별로 볼 수 있게 만들고, 비슷한 꿀팁을 묶어 카드를 160개에서 109개로 줄였습니다."], ["승인한 제보가 보이지 않았습니다", "새 제보가 들어올 때마다 구글 시트의 수식 범위가 밀려, 승인한 제보를 모으는 탭이 비어 있었습니다.", "내가 한 일", "앱에서 시험 제보를 직접 보내, 제보가 시트에 들어오는지 확인하게 했습니다.", "새 줄이 생겨도 수식 범위가 바뀌지 않게 고쳤습니다. 시험 제보를 승인해 목록에 나오는 것도 확인했습니다."]], "room": [["이름 없이도 예약할 수 있었습니다", "문제지에 없는 조건이라, 이름을 비워 두어도 예약이 됐습니다.", "바꾼 점", "이름 검사를 웹이 아니라 solution.py에 넣고, 웹은 그 결과만 보여 주게 했습니다.", "이름을 비우면 ‘이름기입필수’라고 나옵니다. 규칙이 한곳에 있어 웹과 Python의 결과가 같습니다."]], "library": [["대출 정지 날짜가 모순처럼 보였습니다", "18일째에 반납하면 18~20일째는 빌릴 수 없는데, 1~17일째로 입력하면 빌릴 수 있었습니다.", "내 판단", "이 경우를 직접 찾아 그대로 두어도 되는지 물었고, 문제지와 교수님 안내를 기준으로 확인했습니다.", "날짜 순서는 검사하지 않는 것이 시험 규칙이어서 코드를 고치지 않았습니다. 이상해 보여도 요구 사항에 맞는지부터 확인했습니다."], ["샘플 검사 5개로는 부족했습니다", "실제 채점에는 공개되지 않은 검사 20개가 쓰이고, 헷갈리기 쉬운 규칙도 있었습니다.", "내가 한 일", "교수님이 따로 안내하신 세 가지 규칙을 AI에게 알려 주고 다시 확인하게 했습니다. 배포한 링크에서도 확인표대로 검사하게 했습니다.", "AI가 39가지 경우를 더 검사했습니다. 배포한 링크에서는 확인표 10줄과 이상한 값 16가지가 모두 예상대로 나왔습니다."]], "campus": [["주소로는 정확한 위치를 찾지 못했습니다", "원조중원탑막국수는 주소로 검색해도 정확한 위치가 나오지 않았습니다.", "내가 한 일", "지도에 ‘중앙탑막국수’로 표시된 곳이 실제 가게 위치라는 것을 찾아 알려 주었습니다.", "핀을 실제 위치로 옮겼습니다. 109곳을 모두 표시하고, 정확하지 않은 위치는 ‘대략적인 위치’라고 안내했습니다."], ["먼 가게 하나 때문에 지도가 넓어졌습니다", "충주호 근처 가게까지 한 화면에 담으면 학교 주변 핀을 알아보기 어려웠습니다.", "내 판단", "좌표를 넣으면 생길 문제를 미리 짚고, 함께 해결해 달라고 했습니다.", "‘전체’를 누르면 학교 주변이 보입니다. ‘전체 보기’에서도 충주 외곽은 빼서 지도가 지나치게 넓어지지 않습니다."], ["네 사람의 작업을 합쳐야 했습니다", "팀원들이 각자 만든 사이트와 자료가 있어, 원래 사이트를 해치지 않고 제 기능을 더해야 했습니다.", "내 판단", "다른 화면은 건드리지 않고, 팀원이 각자의 Claude Code에서 바로 이어서 고칠 수 있게 정리하기로 했습니다.", "바뀐 내용과 적용 방법을 적은 안내 파일, 수정 내용을 담은 파일을 만들었습니다. 원래 저장소에 문제없이 적용되는 것도 확인했습니다."]], "brief": [["예약한 시각에 실행되지 않았습니다", "GitHub 예약은 정해진 시각을 보장하지 않습니다. 기록이 있는 5일 모두 4시간 33분에서 5시간 50분 늦게 시작됐습니다.", "내 판단", "“이 방법밖에 없는 거야?”라고 다시 물었습니다. 7시 50분에 준비를 시작하고 8시에는 보내기만 하는 방식을 골랐습니다.", "11월 26일부터 12월 1일까지 6일 모두 8시 0분 12초에서 16초 사이에 실행을 마쳤습니다."], ["외부 서비스가 자주 응답하지 않았습니다", "날씨 서버나 Gemini가 응답하지 않으면 그 항목이 빠지거나 브리핑 준비가 오래 걸렸습니다.", "바꾼 점", "예비 날씨 서버를 추가하고, Gemini의 응답을 기다리는 시간과 다시 시도하는 방식을 바꿨습니다. 실패한 항목이 있어도 나머지는 보내게 했습니다.", "11월 26일에는 예비 날씨 서버로 바꿔 보냈습니다. 뉴스를 정리하지 못한 3일에도 나머지 항목은 보냈습니다."]]};
 const W6=["누가","언제","어디서","무엇을","어떻게","왜"];
 $("stops").innerHTML=P.map((p,i)=>{
  const a=P[i-1],b=P[i+1];
- return `<section class="band stop" id="${p.id}"><div class="in"><div class="sign"><a href="#${a?a.id:"top"}">← ${a?a.name:"노선도"}</a><h2>${p.name}</h2><a href="#${b?b.id:"submitted"}">${b?b.name:"제출 기록"} →</a></div><p class="lead">${p.lead}</p><div class="two"><div><dl>${W6.map((k,j)=>`<div><dt>${k}</dt><dd>${p.w[j]}</dd></div>`).join("")}</dl><div class="go">${p.links.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("")}</div></div><div class="demo"><h3>직접 해 보기</h3><p class="note">${p.how}</p><div id="d-${p.id}"></div></div></div></div></section>`;
+ return `<section class="band stop" id="${p.id}"><div class="in"><div class="sign"><a href="#${a?a.id:"top"}">← ${a?a.name:"노선도"}</a><h2>${p.name}</h2><a href="#${b?b.id:"submitted"}">${b?b.name:"제출 기록"} →</a></div><p class="lead">${p.lead}</p><ul class="cases">${CASES[p.id].map(c=>`<li><h3>${c[0]}</h3><p><b>문제</b>${c[1]}</p><p${c[2]==="바꾼 점"?"":` class="mine"`}><b>${c[2]}</b>${c[3]}</p><p><b>결과</b>${c[4]}</p></li>`).join("")}</ul><div class="two"><div><dl>${W6.map((k,j)=>`<div><dt>${k}</dt><dd>${p.w[j]}</dd></div>`).join("")}</dl><div class="go">${p.links.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("")}</div></div><div class="demo"><h3>직접 해 보기</h3><p class="note">${p.how}</p><div id="d-${p.id}"></div></div></div></div></section>`;
 }).join("");
+
+/* 대표 사례: 실행 시각(GitHub Actions 기록, 한국 시간)과 맛집 149건 */
+const RUNS=[["11/26","8:00","13:21"],["11/27","8:00","13:30"],["11/28","8:00","13:12"],["11/29","8:00","12:13"],["11/30","8:00","12:41"],["12/1","8:00",""]];
+const at24=t=>{const [h,m]=t.split(":").map(Number);return (h+m/60-7)/7*100};
+$("runs").innerHTML=`<div><span></span><span class="axis">${[[8,"오전 8시"],[10,"10시"],[12,"낮 12시"]].map(([h,t])=>`<span style="left:${(h-7)/7*100}%">${t}</span>`).join("")}</span></div>${RUNS.map(([d,a,b])=>`<div><b>${d}</b><span class="track"><i style="left:${at24(a)}%"></i>${b?`<i class="late" style="left:${at24(b)}%"></i>`:""}</span></div>`).join("")}<div class="key"><span><i></i>내 방식: 실행을 마친 시각</span><span><i class="late"></i>GitHub 예약(7시 40분): 실제로 시작한 시각</span></div>`;
+$("dots149").innerHTML=Array.from({length:149},(_,i)=>`<i${i>140?' class="new"':""}></i>`).join("");
 
 /* 제출 기록 */
 const SUBS=[
@@ -197,9 +290,9 @@ const drawRoute=()=>{
  const stops=P.map((p,i)=>{
   const [x,y]=pts[i],up=!(i%2),tx=tall?x+42:x,ny=tall?y:up?y-62:y+50,an=tall?"start":"middle",w=W/n;
   const name=p.id==="guide"&&!tall&&W<1150?"꿀팁 가이드":p.name;
-  return `<a href="#${p.id}" data-i="${i}"><rect x="${tall?0:x-w/2}" y="${tall?y-28:up?y-90:y-20}" width="${tall?W:w}" height="${tall?56:110}" fill="transparent"/><circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="#5d102a" stroke-width="5"/><text class="nm" x="${tx}" y="${ny}" text-anchor="${an}">${name}</text><text x="${tx}" y="${ny+20}" text-anchor="${an}">${p.date}</text></a>`;
+  return `<a href="#${p.id}" data-i="${i}"><rect x="${tall?0:x-w/2}" y="${tall?y-28:up?y-90:y-20}" width="${tall?W:w}" height="${tall?56:110}" fill="transparent"/><circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="#5d102a" stroke-width="5"/><text class="nm" x="${tx}" y="${ny}" text-anchor="${an}">${name}</text><text x="${tx}" y="${ny+20}" text-anchor="${an}">${p.solved}</text></a>`;
  }).join("");
- route.innerHTML=`<svg role="group" aria-label="날짜순 프로젝트 7개" style="overflow:${tall?"hidden":"visible"}"><path d="${d}" fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#d9567f" stroke-width="6" stroke-linejoin="round"/>${stops}<g id="train" pointer-events="none"><rect x="-21" y="-12" width="42" height="24" rx="8" fill="#ffd43b" stroke="#5d102a" stroke-width="3"/><path d="M-12-5h9v8h-9zM3-5h9v8H3z" fill="#5d102a"/></g></svg>`;
+ route.innerHTML=`<svg role="group" aria-label="프로젝트 7개와 풀어낸 문제" style="overflow:${tall?"hidden":"visible"}"><path d="${d}" fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#d9567f" stroke-width="6" stroke-linejoin="round"/>${stops}<g id="train" pointer-events="none"><rect x="-21" y="-12" width="42" height="24" rx="8" fill="#ffd43b" stroke="#5d102a" stroke-width="3"/><path d="M-12-5h9v8h-9zM3-5h9v8H3z" fill="#5d102a"/></g></svg>`;
  move();
 };
 const routeRO=new ResizeObserver(drawRoute);
